@@ -1,4 +1,6 @@
 FROM nginx:1.27-alpine
 
-# Replace default vhost with WordPress-optimized config
-COPY nginx/default.conf /etc/nginx/conf.d/default.conf
+# Copy as an envsubst template: the official nginx image substitutes
+# ${SERVER_NAME} (and any other env vars) into the config at startup,
+# writing the result to /etc/nginx/conf.d/default.conf.
+COPY nginx/default.conf /etc/nginx/templates/default.conf.template
