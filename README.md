@@ -38,7 +38,9 @@ All files are heavily commented to guide your changes.
 2. Select **From Repository** and point to your fork
 3. Set **Base Directory** to `/`
 4. Set **Docker Compose Location** to `docker-compose.yml`
-5. Assign a domain to the **nginx** service
+5. Assign a domain to the **nginx** service — Coolify exposes it as the
+   `SERVICE_FQDN_NGINX` magic variable, which the stack injects into nginx's
+   `server_name` automatically (via `envsubst` at container startup).
 6. Fill in the required environment variables:
 
 | Variable | Example | Required |
